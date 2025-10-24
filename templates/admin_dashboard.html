@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Admin Dashboard</h2>
+
+    <div style="margin-bottom:12px;">
+      <form method="get" action="{{ url_for('admin_dashboard') }}" style="display:inline;">
+        <label for="filter">Filter: </label>
+        <select id="filter" name="filter">
+          <option value="all" {% if filter_type == 'all' %}selected{% endif %}>All</option>
+          <option value="daily" {% if filter_type == 'daily' %}selected{% endif %}>Daily</option>
+          <option value="weekly" {% if filter_type == 'weekly' %}selected{% endif %}>Weekly</option>
+          <option value="monthly" {% if filter_type == 'monthly' %}selected{% endif %}>Monthly</option>
+          <option value="yearly" {% if filter_type == 'yearly' %}selected{% endif %}>Yearly</option>
+        </select>
+        <button type="submit">Apply</button>
+      </form>
+
+      <a href="{{ url_for('export', filter=filter_type) }}"><button class="btn">Export to Excel</button></a>
+    </div>
+
+    <h3>Attendance Records ({{ filter_type }})</h3>
+    <table>
+      <tr><th>ID</th><th>User</th><th>Date</th><th>Clock In</th><th>Clock Out</th></tr>
+      {% for r in records %}
+        <tr>
+          <td>{{ r['id'] }}</td>
+          <td>{{ r['username'] }}</td>
+          <td>{{ r['date'] }}</td>
+          <td>{{ r['clock_in'] or '-' }}</td>
+          <td>{{ r['clock_out'] or '-' }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No records for this filter.</td></tr>
+      {% endfor %}
+    </table>
+
+    <hr>
+    <h4>Create new user (admin only)</h4>
+    <form method="post" action="{{ url_for('create_user') }}">
+      <input name="new_username" placeholder="username" required>
+      <input name="new_password" placeholder="password" type="password" required>
+      <select name="new_role">
+        <option value="staff">staff</option>
+        <option value="admin">admin</option>
+      </select>
+      <button type="submit">Create</button>
+    </form>
+  </div>
+{% endblock %}

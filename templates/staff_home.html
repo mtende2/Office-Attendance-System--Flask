@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Welcome, {{ user.username }}</h2>
+
+    <form method="post" action="{{ url_for('clock_in') }}" style="display:inline;">
+      <button class="btn green" type="submit">Clock In</button>
+    </form>
+
+    <form method="post" action="{{ url_for('clock_out') }}" style="display:inline;">
+      <button class="btn red" type="submit">Clock Out</button>
+    </form>
+
+    <hr>
+    <h3>Your attendance history</h3>
+    <table>
+      <tr><th>ID</th><th>Date</th><th>Clock In</th><th>Clock Out</th></tr>
+      {% for r in records %}
+        <tr>
+          <td>{{ r['id'] }}</td>
+          <td>{{ r['date'] }}</td>
+          <td>{{ r['clock_in'] or '-' }}</td>
+          <td>{{ r['clock_out'] or '-' }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">No records yet.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,20 @@
+body { font-family: Arial, sans-serif; background:#f5f7fb; color:#222; margin:0; padding:0; }
+.container { width:90%; max-width:1000px; margin:0 auto; }
+header { background:#2b7be4; color:white; padding:12px 0; }
+header h1 { margin:0; display:inline-block; padding-left:6px; }
+header .nav { float:right; padding-right:6px; }
+header .nav a { color:white; margin-left:12px; text-decoration:none; }
+main.container { padding:20px 0; min-height:70vh; }
+.card { background:white; padding:20px; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.05); }
+input[type=text], input[type=password], select { padding:10px; margin:8px 0; width:100%; max-width:320px; box-sizing:border-box; }
+button { padding:8px 14px; cursor:pointer; border:none; border-radius:4px; background:#2b7be4; color:white; }
+.btn { padding:8px 12px; margin-left:6px; background:#2b7be4; color:white; border:none; border-radius:4px; text-decoration:none; }
+.btn.green, .green { background: #28a745; color:white; }
+.btn.red, .red { background: #dc3545; color:white; }
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+table th, table td { padding:8px; border:1px solid #ddd; text-align:left; }
+.flashes { margin-bottom:12px; }
+.flash { padding:10px; border-radius:4px; margin-bottom:6px; max-width:760px; }
+.flash.success { background:#d4edda; color:#155724; }
+.flash.error { background:#f8d7da; color:#721c24; }
+footer { background:#eee; padding:8px 0; text-align:center; font-size:12px; color:#666; margin-top:30px; }
